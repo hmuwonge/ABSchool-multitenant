@@ -1,0 +1,46 @@
+version: "3.9"
+
+services:
+  webapi:
+    build:
+      context: .
+      dockerfile: WebApi/Dockerfile
+    container_name: webapi
+    ports:
+      - "5168:5168"   # HTTP
+#      - "7141:7141"   # HTTPS    
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5168       
+      - ConnectionStrings__DefaultConnection=Server=db;Database=ABSchool;User Id=sa;Password=Your_password123;Encrypt=False;TrustServerCertificate=True;
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: abschool-db
+    ports:
+      - "1433:1433"
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Your_password123
+    volumes:
+      - abschool_data:/var/opt/mssql
+    healthcheck:
+      test: [ "CMD", "bash", "-c", "echo 'SELECT 1' | /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Your_password123 -C || exit 1" ]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 20s
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+
+volumes:
+  abschool_data:

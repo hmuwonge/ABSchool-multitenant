@@ -63,10 +63,23 @@ namespace Infrastructure
                 .AddOpenApiDocumentation(configuration);
         }
 
-        public static async Task AddDatabaseInitializerAsync(this IServiceProvider serviceProvider,CancellationToken ct=default)
+        // public static async Task AddDatabaseInitializerAsync(this IServiceProvider serviceProvider,CancellationToken ct=default)
+        // {
+        //     using var scope = serviceProvider.CreateScope();
+        //     await scope.ServiceProvider.GetRequiredService<ITenantDbSeeder>().InitializeDatabaseAsync(ct);
+        // }
+        
+        public static async Task AddDatabaseInitializerAsync(
+            this IServiceProvider serviceProvider,
+            CancellationToken ct = default)
         {
             using var scope = serviceProvider.CreateScope();
-            await scope.ServiceProvider.GetRequiredService<ITenantDbSeeder>().InitializeDatabaseAsync(ct);
+
+            var db = scope.ServiceProvider.GetRequiredService<TenantDbContext>();
+            await db.Database.MigrateAsync(ct);
+
+            var seeder = scope.ServiceProvider.GetRequiredService<ITenantDbSeeder>();
+            await seeder.InitializeDatabaseAsync(ct);
         }
 
         private static IServiceCollection AddIdentityService(this IServiceCollection services)

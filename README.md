@@ -53,23 +53,23 @@ This solution follows **Domain-Driven Design (DDD)** and organizes the system in
 
 ### ✅ Core Domain Modules
 
-#### 📘 Student Management
+#### 📘 Student Management (coming soon)
 - **Entities**: `Student`, `Guardian`, `Enrollment`
 - **Value Objects**: `Address`, `FullName`
 
-#### 👨‍🏫 Teacher & Staff
+#### 👨‍🏫 Teacher & Staff (coming soon)
 - **Entities**: `Teacher`, `Staff`, `Role`
 
-#### 🗓️ Courses & Scheduling
+#### 🗓️ Courses & Scheduling (coming soon)
 - **Entities**: `Course`, `Classroom`, `Timetable`
 
-#### 🧪 Subjects & Exams
+#### 🧪 Subjects & Exams (coming soon)
 - **Entities**: `Subject`, `Exam`, `Result`
 
-#### 🕒 Attendance
+#### 🕒 Attendance (coming soon)
 - **Entities**: `AttendanceRecord`, `DailyLog`
 
-#### 📝 Grading
+#### 📝 Grading (coming soon)
 - **Entities**: `Grade`, `Transcript`, `Term`
 
 #### 🏢 Tenant Management

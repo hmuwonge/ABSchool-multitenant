@@ -12,6 +12,7 @@ namespace WebApi
             builder.Services.AddControllers();
             builder.Services.AddInfrastructureServices(builder.Configuration);
             
+            
             // jwt secrete configs
            var jwtConfig = builder.Services.GetJwtSettings(builder.Configuration);
             builder.Services.AddJwtAuthentication(jwtConfig);
